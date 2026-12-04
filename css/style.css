@@ -520,3 +520,97 @@ tbody tr:hover {
         font-size: 13px;
     }
 }
+
+/* Responsive navigation and section height */
+.menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background-color: #191919;
+    color: #f1efec;
+    border: 1px solid #c9ad8c;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.hero-section,
+#care,
+#facts {
+    min-height: 100vh;
+}
+
+#care {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@media (max-width: 1024px) {
+    .main-navigation,
+    .footer-navigation {
+        gap: 16px;
+    }
+
+    .site-footer {
+        padding-right: 5%;
+        padding-left: 5%;
+    }
+
+    .footer-main,
+    .footer-bottom {
+        flex-wrap: wrap;
+    }
+
+    .hero-section,
+    .facts-section {
+        gap: 25px;
+    }
+
+    .care-card-container {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+    .site-header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .main-navigation {
+        display: none;
+        flex-basis: 100%;
+        flex-direction: column;
+    }
+
+    .main-navigation.is-open {
+        display: flex;
+    }
+
+    .care-card-container {
+        flex-direction: column;
+    }
+
+    .care-card {
+        flex-basis: auto;
+    }
+
+    .hero-section,
+    .facts-section {
+        justify-content: center;
+    }
+
+    .hero-content,
+    .hero-image-container,
+    .facts-image,
+    .facts-content {
+        flex-basis: auto;
+    }
+}

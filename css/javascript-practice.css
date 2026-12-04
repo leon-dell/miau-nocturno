@@ -1,0 +1,132 @@
+/* JavaScript exercises: styles limited to the practice section */
+#javascript-practice > h2,
+#section-exam-1,
+#section-exam-2 > h3,
+#section-exam-2 > p {
+    text-align: center;
+}
+
+#box-change-color {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background-color: aliceblue;
+    border: 1px solid #c9ad8c;
+    margin: 2rem auto;
+}
+
+#section-exam-1 {
+    margin: 1rem 0 2rem;
+}
+
+#javascript-practice .exam-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+#javascript-practice button {
+    padding: 8px 16px;
+    border: 1px solid #c9ad8c;
+    border-radius: 5px;
+    background-color: #191919;
+    color: #f1efec;
+    font: inherit;
+    cursor: pointer;
+}
+
+#javascript-practice button:hover {
+    background-color: #c9ad8c;
+    color: #111111;
+}
+
+#box-exam-2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+#box-exam-2 .comment {
+    flex: 1 1 220px;
+    padding: 20px;
+    border: 1px solid #333333;
+    border-radius: 7px;
+    background-color: #191919;
+}
+
+#box-exam-2 .comment p {
+    margin-bottom: 10px;
+}
+
+/* Care task form and list */
+.care-form,
+.care-list,
+.care-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.care-form {
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.care-form > div {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.care-form label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.care-form input {
+    width: 100%;
+    padding: 10px;
+    font: inherit;
+    color: #f1efec;
+    background-color: #191919;
+    border: 1px solid #777777;
+    border-radius: 5px;
+}
+
+#care-crud button {
+    padding: 10px 14px;
+    border: 1px solid #c9ad8c;
+    border-radius: 5px;
+    background-color: #191919;
+    color: #f1efec;
+    font: inherit;
+    cursor: pointer;
+}
+
+#care-crud button:hover {
+    background-color: #c9ad8c;
+    color: #111111;
+}
+
+.care-task {
+    flex: 1 1 240px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #383838;
+    border-radius: 7px;
+    background-color: #191919;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+    .care-task {
+        flex-basis: calc(50% - 12px);
+    }
+}
+
+@media (max-width: 760px) {
+    .care-task,
+    .care-form > div {
+        flex-basis: 100%;
+    }
+}

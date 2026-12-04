@@ -1,7 +1,7 @@
 # Miau Nocturno
 
 ## Description
-A simple, dark and responsive website about cats. The page is written with HTML and CSS, and its visible content is in Spanish.
+A simple, dark and responsive website about cats. The page is written with HTML, CSS and JavaScript, and its visible content is in Spanish.
 
 ## Design inspiration
 [Cat webdesign — Dribbble](https://dribbble.com/shots/14776375-Cat-webdesign)
@@ -9,10 +9,10 @@ A simple, dark and responsive website about cats. The page is written with HTML 
 ## Acknowledgements
 - Dribbble, for the visual reference.
 - Font Awesome, for the icons.
-- Cat pictures are included in the `img` folder.
+- Cat photographs are included in the `img` folder.
 
 ## Author
-Leonardo León
+Pending: replace this line with your real name before submitting.
 
 ## Project structure
 - `index.html`: page structure and content.
@@ -27,3 +27,9 @@ Open `index.html` in a browser. Images are stored locally. Font Awesome loads fr
 
 ## Before submitting
 Replace the author placeholder, format the files in Visual Studio Code using four spaces, check the HTML with the W3C validator, and upload the project to GitHub. Make sure `main` is the default branch and this `README.md` is in the repository root.
+
+## JavaScript practice
+The practice section includes color-changing buttons and a list of comments with interactive like counters. Scripts are in `js/` and their styles are in `css/javascript-practice.css`.
+
+## Care task CRUD
+The care planner reads, creates, updates and deletes care tasks. Data is serialized with `JSON.stringify` and stored in browser `localStorage`, then loaded with `JSON.parse`. Changes persist in the same browser and origin, not across devices. The mobile navigation is controlled by `js/navigation.js`.

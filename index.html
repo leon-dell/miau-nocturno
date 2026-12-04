@@ -7,6 +7,7 @@
     <title>Miau Nocturno - Mundo de gatos</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/javascript-practice.css">
 </head>
 <body>
     <header class="site-header" id="top">
@@ -14,10 +15,15 @@
             <i class="fa-solid fa-cat" aria-hidden="true"></i>
             <span>Miau Nocturno</span>
         </a>
-        <nav class="main-navigation" aria-label="Navegación principal">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="main-navigation" aria-expanded="false" aria-label="Abrir menú">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            <span>Menú</span>
+        </button>
+        <nav class="main-navigation" id="main-navigation" aria-label="Navegación principal">
             <a href="#gallery">Galería</a>
             <a href="#care">Cuidados</a>
             <a href="#facts">Curiosidades</a>
+            <a href="#care-crud">Mis cuidados</a>
         </nav>
     </header>
 
@@ -173,6 +179,51 @@
             </div>
             <a class="main-link" href="#top">Volver al inicio <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
         </section>
+
+        <!-- Care task CRUD -->
+        <section class="content-section" id="care-crud" aria-labelledby="crud-title">
+            <div class="section-heading">
+                <p class="eyebrow">04 / ORGANIZACIÓN</p>
+                <h2 id="crud-title">Mis cuidados felinos</h2>
+                <p>Añade, modifica o elimina tareas para organizar el cuidado de tu gato.</p>
+            </div>
+            <form id="care-form" class="care-form">
+                <div>
+                    <label for="care-name">Tarea</label>
+                    <input id="care-name" type="text" required maxlength="100" placeholder="Ejemplo: cambiar el agua">
+                </div>
+                <div>
+                    <label for="care-frequency">Frecuencia</label>
+                    <input id="care-frequency" type="text" required maxlength="100" placeholder="Ejemplo: cada día">
+                </div>
+                <button type="submit" id="care-submit">Añadir</button>
+                <button type="button" id="care-cancel" hidden>Cancelar</button>
+            </form>
+            <p id="care-message" role="status"></p>
+            <div id="care-list" class="care-list"></div>
+        </section>
+
+        <!-- JavaScript practice section -->
+        <section class="content-section" id="javascript-practice" aria-labelledby="javascript-title">
+            <h2 id="javascript-title">Práctica de JavaScript</h2>
+
+            <section id="section-exam-1">
+                <h3>Ejercicio 1</h3>
+                <div id="box-change-color"></div>
+                <div class="exam-buttons">
+                    <button type="button" id="button-green">Verde</button>
+                    <button type="button" id="button-blue">Azul</button>
+                    <button type="button" id="button-red">Rojo</button>
+                    <button type="button" id="change-color">Cambiar</button>
+                </div>
+            </section>
+
+            <section id="section-exam-2">
+                <h3>Ejercicio 2</h3>
+                <p>Los botones + y - añaden y quitan votos.</p>
+                <div id="box-exam-2"></div>
+            </section>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -185,12 +236,17 @@
                 <a href="#gallery">Galería</a>
                 <a href="#care">Cuidados</a>
                 <a href="#facts">Curiosidades</a>
+                <a href="#care-crud">Mis cuidados</a>
             </nav>
         </div>
         <div class="footer-bottom">
-            <p>2026 Miau Nocturno · Proyecto de clase</p>
+            <p>© 2026 Miau Nocturno · Proyecto de clase</p>
             <p>Inspiración: <a href="https://dribbble.com/shots/14776375-Cat-webdesign" target="_blank" rel="noopener noreferrer">Cat webdesign en Dribbble</a></p>
         </div>
     </footer>
+    <script src="js/navigation.js"></script>
+    <script src="js/care-crud.js"></script>
+    <script src="js/color-practice.js"></script>
+    <script src="js/comment-practice.js"></script>
 </body>
 </html>
