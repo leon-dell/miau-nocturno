@@ -321,5 +321,284 @@
     <script src="js/color-practice.js"></script>
     <script src="js/comment-practice.js"></script>
     <script src="js/extra-practice.js"></script>
+
+    <!--
+        CSS AND JAVASCRIPT QUICK REFERENCE
+        Study notes and reusable examples. This comment is not executed.
+
+        1. CSS: SELECTORS
+        .card              Select all elements with class="card".
+        #box               Select the element with id="box".
+        h3                 Select every h3 element.
+        .card h3           Select h3 elements inside a card.
+        .card, .button     Apply the same rules to both selectors.
+        .button:hover      Apply styles when the mouse is over a button.
+        .button.is-active  Select a button that has both classes.
+        *                  Select all elements.
+
+        2. CSS: BASIC PROPERTIES
+        color: white;                 Text color.
+        background-color: gray;       Background color.
+        font-size: 20px;               Text size.
+        font-weight: bold;             Bold text.
+        text-align: center;            Center text (left, center, right).
+        width: 100%;                  Width relative to the parent.
+        max-width: 600px;              Maximum width.
+        height: 100px;                 Fixed height.
+        min-height: 100vh;             At least one viewport high.
+        padding: 20px;                 Space inside a box.
+        margin: 20px;                  Space outside a box.
+        margin: 0 2rem;                No vertical margin; 2rem on each side.
+        margin: 0 auto;                Center a box with a limited width.
+        border: 1px solid black;       Border thickness, style and color.
+        border-radius: 50%;            Circle if width and height are equal.
+        box-sizing: border-box;        Include padding and border in width.
+        display: none;                 Hide an element and its layout space.
+        cursor: pointer;               Hand cursor over a clickable element.
+        px = pixels; % = relative size; rem = root font size; vh = viewport height.
+
+        3. FLEXBOX: PARENT AND CHILDREN
+        .card-list {
+            display: flex;             /* Activate Flexbox on the parent. */
+            flex-direction: row;       /* Horizontal (column = vertical). */
+            flex-wrap: wrap;           /* Allow cards to move to another row. */
+            justify-content: center;   /* Align along the main axis. */
+            align-items: center;       /* Align along the cross axis. */
+            gap: 20px;                 /* Space between cards. */
+            margin: 0 2rem;
+        }
+        .card {
+            flex: 1;                   /* Share the available space. */
+            min-width: 0;
+            box-sizing: border-box;
+        }
+        justify-content: space-between;  Put remaining space between items.
+        align-items: stretch;            Stretch items along the cross axis.
+        flex: 0 0 100%;                 Do not grow or shrink; full row width.
+        flex: 1 1 150px;                Grow, shrink, start at 150px.
+        order: -1;                      Move an item before items with order 0.
+
+        4. RESPONSIVE LAYOUT: FLEXBOX + MEDIA QUERIES
+        Example: three cards per row on desktop, two on tablet, one on mobile.
+        .card-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .card {
+            flex: 0 0 calc((100% - 40px) / 3);
+            box-sizing: border-box;
+            min-width: 0;
+            background-color: lightblue;
+        }
+        @media (max-width: 1024px) {
+            .card {
+                flex-basis: calc((100% - 20px) / 2);
+                background-color: lightcoral;
+            }
+        }
+        @media (max-width: 600px) {
+            .card {
+                flex-basis: 100%;
+                background-color: lightgreen;
+            }
+        }
+        max-width means at or below the specified width.
+        Write the smaller breakpoint last so it can override the larger one.
+        For N equal cards: calc((100% - total gaps) / N).
+        Two cards = 20px of gaps; three = 40px; four = 60px; five = 80px.
+        Use flex: 1 1 with the same basis if remaining cards should grow.
+        To make one image take a full row: set flex-basis: 100% on its wrapper.
+        To stack items: set flex-direction: column on the parent.
+        Responsive image: width: 100%; height: auto; display: block;
+        Fixed image area: width: 100%; height: 200px; object-fit: cover;
+
+        5. JAVASCRIPT: VARIABLES, CONDITIONS AND LOOPS
+        let count = 0;                 A variable that can be reassigned.
+        const MAX_COUNT = 10;          A constant binding (cannot be reassigned).
+        let name = "Gato";              String.
+        let isActive = false;           Boolean (true or false).
+        count++;                       Add one.
+        count -= 1;                    Subtract one.
+        count = 5;                     Assignment.
+        count === 5;                   Strict comparison.
+        !isActive;                     Logical NOT.
+        && means AND; || means OR.
+        if (count > 0) {
+            count -= 1;
+        } else {
+            count = 0;
+        }
+        function addOne(number) {
+            return number + 1;
+        }
+        let result = addOne(5);         Call the function; result is 6.
+        for (let i = 0; i < 5; i++) {
+            console.log(i);            Prints 0, 1, 2, 3, 4.
+        }
+        Array indexes start at 0. Use i < array.length, not <=.
+
+        6. ARRAYS AND OBJECTS
+        let colors = ["red", "green", "blue"];
+        colors[0];                     First value: red.
+        colors.length;                 Number of items: 3.
+        let items = [
+            { name: "Gato", likes: 1 },
+            { name: "Perro", likes: 4 }
+        ];
+        items[0].name;                 Access a property of the first object.
+        items[0].likes++;              Increase its likes.
+        items.push({ name: "Pez", likes: 0 });  Add an object.
+        items[0].name = "Otro gato";    Update a property.
+        items.splice(1, 1);             Delete one item starting at index 1.
+        All counters must have an initial numeric value, or adding can give NaN.
+
+        7. DOM: CONNECT HTML TO JAVASCRIPT
+        const BOX = document.getElementById("box");
+        const FIRST_CARD = document.querySelector(".card");
+        const CARDS = document.querySelectorAll(".card");
+        BOX.textContent = "Nuevo texto";           Set plain text safely.
+        BOX.innerHTML = "<p>Nuevo texto</p>";      Replace HTML content.
+        BOX.style.backgroundColor = "red";        Change a CSS property.
+        BOX.classList.add("is-active");           Add a CSS class.
+        BOX.classList.remove("is-active");        Remove a CSS class.
+        BOX.classList.toggle("is-active");        Add or remove a class.
+        BOX.classList.contains("is-active");      Check whether a class exists.
+        BOX.remove();                             Remove an element from the DOM.
+        let value = document.getElementById("name").value;  Read an input.
+        Use textContent instead of innerHTML for text entered by users.
+        CSS background-color becomes backgroundColor in JavaScript.
+        getElementById uses the ID without #; querySelector uses CSS selectors.
+        Put the script tag near the end of body so HTML elements exist first.
+
+        8. EVENTS: CLICK AND CHANGE COLOR
+        HTML: <button type="button" id="red-button">Rojo</button>
+        HTML: <div id="box"></div>
+        JS:
+        const RED_BUTTON = document.getElementById("red-button");
+        const COLOR_BOX = document.getElementById("box");
+        RED_BUTTON.addEventListener("click", function () {
+            COLOR_BOX.style.backgroundColor = "red";
+        });
+        addEventListener runs the function when the event happens.
+        Alternative HTML: <button type="button" onclick="changeColor()">Cambiar</button>
+        Define changeColor() in JavaScript before using it.
+
+        9. TOGGLE A BUTTON BETWEEN GRAY AND ITS COLOR
+        HTML: <button type="button" class="toggle-button" data-color="red">Rojo</button>
+        CSS:
+        .toggle-button { background-color: gray; }
+        .toggle-button.is-active[data-color="red"] { background-color: red; }
+        .toggle-button.is-active[data-color="green"] { background-color: green; }
+        .toggle-button.is-active[data-color="blue"] { background-color: blue; }
+        JS:
+        const COLOR_BUTTONS = document.querySelectorAll(".toggle-button");
+        for (let i = 0; i < COLOR_BUTTONS.length; i++) {
+            COLOR_BUTTONS[i].addEventListener("click", function () {
+                this.classList.toggle("is-active");
+            });
+        }
+        this is the button that received the event in this regular function.
+        Each button changes independently; the second click removes the class.
+
+        10. REMOVE A CARD AND REARRANGE THE REMAINING CARDS
+        HTML: <article class="card"><h3>Película</h3><button type="button" class="remove-card">Eliminar</button></article>
+        JS:
+        const REMOVE_BUTTONS = document.querySelectorAll(".remove-card");
+        for (let i = 0; i < REMOVE_BUTTONS.length; i++) {
+            REMOVE_BUTTONS[i].addEventListener("click", function () {
+                this.closest(".card").remove();
+            });
+        }
+        closest finds the nearest matching ancestor, or the element itself.
+        Flexbox automatically rearranges the remaining cards.
+        Removing from the DOM does not remove data from an array or storage.
+        If using an array, delete the item with splice and render the list again.
+
+        11. DISPLAY AN ARRAY AND UPDATE LIKES
+        HTML: <div id="comment-list"></div>
+        JS:
+        let comments = [{ comment: "Hola", likes: 0 }];
+        function showComments() {
+            const COMMENT_LIST = document.getElementById("comment-list");
+            let allComments = "";
+            for (let i = 0; i < comments.length; i++) {
+                allComments += `
+                    <article>
+                        <p>${comments[i].comment}</p>
+                        <p>${comments[i].likes} votos</p>
+                        <button type="button" onclick="incrementLikes(${i})">+</button>
+                        <button type="button" onclick="decrementLikes(${i})">-</button>
+                    </article>`;
+            }
+            COMMENT_LIST.innerHTML = allComments;
+        }
+        function incrementLikes(index) {
+            comments[index].likes++;
+            showComments();
+        }
+        function decrementLikes(index) {
+            if (comments[index].likes > 0) {
+                comments[index].likes -= 1;
+                showComments();
+            }
+        }
+        showComments();
+        Backticks allow template literals. ${expression} inserts a value.
+        This example uses trusted fixed text. For user input, create elements
+        with document.createElement and set their textContent instead.
+        Change the data first, then update the HTML.
+
+        12. CRUD, FORMS AND JSON
+        CRUD = Create, Read, Update, Delete.
+        Read:   loop through the array and display each object.
+        Create: items.push({ name: "Nuevo", likes: 0 });
+        Update: items[index].name = "Modificado";
+        Delete: items.splice(index, 1);
+        After each change, save the array and display the list again.
+        const FORM = document.getElementById("form");
+        FORM.addEventListener("submit", function (event) {
+            event.preventDefault();    // Stop the page from reloading.
+            let name = document.getElementById("name").value.trim();
+            if (name === "") { return; }
+            items.push({ name: name, likes: 0 });
+            FORM.reset();
+        });
+        JSON.stringify(items);          Convert an array to JSON text.
+        JSON.parse(jsonText);           Convert valid JSON text back to data.
+        localStorage.setItem("items", JSON.stringify(items));
+        let savedItems = localStorage.getItem("items");
+        if (savedItems !== null) {
+            items = JSON.parse(savedItems);
+        }
+        localStorage stores strings in the same browser and origin.
+        JSON is a data format, not a database or a JavaScript framework.
+
+        13. WHERE TO FIND REAL EXAMPLES IN THIS PROJECT
+        css/style.css: selectors, layout, gallery, header and footer.
+        css/javascript-practice.css: circle and comment styles.
+        css/extra-practice.css: toggle buttons and responsive cards.
+        js/navigation.js: mobile hamburger menu and classList.toggle.
+        js/color-practice.js: color array, click events and changing colors.
+        js/comment-practice.js: array of objects, for loop, likes and innerHTML.
+        js/care-crud.js: complete CRUD, form events, JSON and localStorage.
+        js/extra-practice.js: toggle buttons and card removal with closest.
+
+        14. QUICK DEBUGGING CHECKLIST
+        Check that the HTML id or class matches the selector exactly.
+        Check that the CSS and JS files are linked with the correct paths.
+        Open DevTools (F12), Console: read errors and use console.log(value).
+        Use the responsive device view to test desktop, tablet and mobile.
+        Put display: flex on the parent, not on each child by mistake.
+        Check flex-wrap, flex-basis, gap and box-sizing if cards do not fit.
+        Check media query order and selector specificity if styles do not change.
+        If a button does nothing, check the event, function name and element ID.
+        If a value is undefined, check object properties and array indexes.
+        If an array changed but the page did not, call the render function again.
+        Developer names and comments in English; visible content in Spanish.
+        HTML classes, IDs and filenames: lowercase kebab-case.
+        JavaScript variables and functions: camelCase; constants: UPPER_SNAKE_CASE.
+        Use four spaces for indentation. Save and refresh after every change.
+    -->
 </body>
 </html>
