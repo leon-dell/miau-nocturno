@@ -12,7 +12,7 @@ A simple, dark and responsive website about cats. The page is written with HTML,
 - Cat photographs are included in the `img` folder.
 
 ## Author
-Leon-dell
+Pending: replace this line with your real name before submitting.
 
 ## Project structure
 - `index.html`: page structure and content.

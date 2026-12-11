@@ -1,0 +1,102 @@
+/* Color toggle buttons */
+#color-toggle h2 {
+    text-align: center;
+}
+
+.toggle-caption {
+    margin: 16px 0;
+    text-align: left;
+}
+
+.toggle-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 0 16px;
+}
+
+.toggle-button {
+    flex: 0 1 160px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #888888;
+    border-radius: 4px;
+    background-color: #666666;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.toggle-button.is-active[data-color="red"] {
+    background-color: #b91c1c;
+}
+
+.toggle-button.is-active[data-color="green"] {
+    background-color: #207a36;
+}
+
+.toggle-button.is-active[data-color="blue"] {
+    background-color: #1d4ed8;
+}
+
+/* Responsive movie and game cards */
+.extra-card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.extra-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #333333;
+    background-color: #191919;
+    overflow-wrap: anywhere;
+}
+
+.movie-list .extra-card {
+    flex: 1 1 calc((100% - 80px) / 5);
+}
+
+.game-list .extra-card {
+    flex: 1 1 calc((100% - 60px) / 4);
+}
+
+.extra-card h3,
+.extra-card p {
+    margin-bottom: 8px;
+}
+
+.remove-card {
+    padding: 6px 12px;
+    border: 1px solid #777777;
+    background-color: #333333;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .movie-list .extra-card,
+    .game-list .extra-card {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .toggle-button {
+        flex-basis: 130px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .movie-list .extra-card,
+    .game-list .extra-card {
+        flex-basis: 100%;
+    }
+
+    .toggle-button {
+        flex-basis: 100%;
+    }
+}

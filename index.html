@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/javascript-practice.css">
+    <link rel="stylesheet" href="css/extra-practice.css">
 </head>
 <body>
     <header class="site-header" id="top">
@@ -224,6 +225,77 @@
                 <div id="box-exam-2"></div>
             </section>
         </section>
+
+        <!-- Color toggle exercise -->
+        <section class="content-section" id="color-toggle" aria-labelledby="color-toggle-title">
+            <h2 id="color-toggle-title">Juego de colores</h2>
+            <h3 class="toggle-caption">Cada gato tiene su color favorito.</h3>
+            <div class="toggle-buttons">
+                <button type="button" class="toggle-button" data-color="red" aria-pressed="false">Rojo</button>
+                <button type="button" class="toggle-button" data-color="green" aria-pressed="false">Verde</button>
+                <button type="button" class="toggle-button" data-color="blue" aria-pressed="false">Azul</button>
+            </div>
+            <h3 class="toggle-caption">Pulsa otra vez para volver al gris.</h3>
+        </section>
+
+        <!-- Movie cards -->
+        <section class="content-section" id="movie-section" aria-labelledby="movie-title">
+            <h2 id="movie-title">Películas para una tarde tranquila</h2>
+            <div class="extra-card-list movie-list">
+                <article class="extra-card">
+                    <h3>Mi vecino Totoro</h3>
+                    <p>1988</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar Mi vecino Totoro">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>El rey león</h3>
+                    <p>1994</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar El rey león">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>El viaje de Chihiro</h3>
+                    <p>2001</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar El viaje de Chihiro">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>Buscando a Nemo</h3>
+                    <p>2003</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar Buscando a Nemo">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>El gato con botas</h3>
+                    <p>2011</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar El gato con botas">Eliminar</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Video game cards -->
+        <section class="content-section" id="game-section" aria-labelledby="game-title">
+            <h2 id="game-title">Videojuegos de gatos</h2>
+            <div class="extra-card-list game-list">
+                <article class="extra-card">
+                    <h3>Stray</h3>
+                    <p>2022</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar Stray">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>Cat Quest</h3>
+                    <p>2017</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar Cat Quest">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>Little Kitty, Big City</h3>
+                    <p>2024</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar Little Kitty, Big City">Eliminar</button>
+                </article>
+                <article class="extra-card">
+                    <h3>Neko Atsume</h3>
+                    <p>2014</p>
+                    <button type="button" class="remove-card" aria-label="Eliminar Neko Atsume">Eliminar</button>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
@@ -248,5 +320,6 @@
     <script src="js/care-crud.js"></script>
     <script src="js/color-practice.js"></script>
     <script src="js/comment-practice.js"></script>
+    <script src="js/extra-practice.js"></script>
 </body>
 </html>
